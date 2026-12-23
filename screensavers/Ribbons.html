@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ribbons Screen Saver</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<canvas id="ribbons-canvas"></canvas>
+<script type="module">
+// @ts-check
+/** @typedef {[number, number, number]} Vec3 */
+/** @typedef {{point: Vec3, velocity: Vec3}} Walker */
+/** @typedef {Walker & {strip: Float32Array}} Ribbon */
+const CONFIG = { NumRibbons: 10, RibbonWidth: 0.07, CameraFOV: 0.488 };
+const f = Math.fround;
+const count = 102, stride = 9;
+const params = new URLSearchParams(location.search);
+const seconds = Number(params.get('t'));
+const frozen = params.has('t') && Number.isFinite(seconds) && seconds >= 0 && seconds <= 86400;
+const seed = Number(params.get('seed') ?? (frozen ? 1797990359 : Math.floor(Date.now() / 1000)));
+let state = seed;
+
+/** @returns {number} MSVCRT rand scaled to [0, 1). */
+function random() {
+  state = (Math.imul(state, 214013) + 2531011) | 0;
+  return ((state >>> 16) & 32767) / 32768;
+}
+
+// Ribbons.scr: permutation at RVA 0x1a650, grayscale TGA resource 102.
+const perm = new Uint8Array([225,155,210,108,175,199,221,144,203,116,70,213,69,158,33,252,5,82,173,133,222,139,174,27,9,71,90,246,75,130,91,191,169,138,2,151,194,235,81,7,25,113,228,159,205,253,134,142,248,65,224,217,22,121,229,63,89,103,96,104,156,17,201,129,36,8,165,110,237,117,231,56,132,211,152,20,181,111,239,218,170,163,51,172,157,47,80,212,176,250,87,49,99,242,136,189,162,115,44,43,124,94,150,16,141,247,32,10,198,223,255,72,53,131,84,57,220,197,58,50,208,11,241,28,3,192,62,202,18,215,153,24,76,41,15,179,39,46,55,6,128,167,23,188,106,34,187,140,164,73,112,182,244,195,227,13,35,77,196,185,26,200,226,119,31,123,168,125,249,68,183,230,177,135,160,180,12,1,243,148,102,166,38,238,251,37,240,126,64,74,161,40,184,149,171,178,101,66,29,59,146,61,254,107,42,86,154,4,236,232,120,21,233,209,45,98,193,114,78,19,206,14,118,127,48,79,147,85,30,207,219,54,88,234,190,122,95,67,143,109,137,214,145,93,92,100,245,0,216,186,60,83,105,97,204,52]);
+const glow = 'data:image/png;base64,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';
+
+/** @param {number} t @returns {number} */
+function fade(t) {
+  const square = f(t * t);
+  return f(f(square * t) * f(f(f(square * 6) - f(15 * t)) + 10));
+}
+
+/** @param {number} a @param {number} b @param {number} t @returns {number} */
+function mix(a, b, t) {
+  return f(f(a * f(1 - t)) + f(b * t));
+}
+
+/** @param {number} h @param {number} x @param {number} y @param {number} z @returns {number} */
+function gradient(h, x, y, z) {
+  const i = perm[h & 255] & 15;
+  const a = i < 8 || i === 12 || i === 13 ? x : y;
+  const b = i < 4 || i === 12 || i === 13 ? y : z;
+  return f((i & 1 || i === 14 ? -a : a) + (i & 2 && i !== 14 ? -b : b));
+}
+
+/** @param {number} x @param {number} y @param {number} z @returns {number} */
+function noise(x, y, z) {
+  const ix = Math.trunc(x) - Number(x < 0);
+  const iy = Math.trunc(y) - Number(y < 0);
+  const iz = Math.trunc(z) - Number(z < 0);
+  x = f(x - ix); y = f(y - iy); z = f(z - iz);
+  const u = fade(x), v = fade(y);
+  const x1 = f(x - 1), y1 = f(y - 1);
+  /** @param {number} k @param {number} dz @returns {number} */
+  function plane(k, dz) {
+    const row = iy + perm[k & 255];
+    const a = ix + perm[row & 255], b = ix + perm[(row + 1) & 255];
+    return mix(
+      mix(gradient(a, x, y, dz), gradient(a + 1, x1, y, dz), u),
+      mix(gradient(b, x, y1, dz), gradient(b + 1, x1, y1, dz), u), v);
+  }
+  return mix(plane(iz, z), plane(iz + 1, f(z - 1)), fade(z));
+}
+
+/** @param {number} x @param {number} y @param {number} z @returns {number} */
+function octaves(x, y, z) {
+  return f(f(noise(x, y, z) + noise(2*x, 2*y, 2*z) / 2) + noise(4*x, 4*y, 4*z) / 4);
+}
+
+/** @param {boolean} camera @returns {number} */
+function speed(camera) {
+  const low = f(camera ? 0.00005 : 0.002), high = f(camera ? 0.0001 : 0.005);
+  return f(low + f(random() * f(high - low)));
+}
+
+/** @param {Walker} walker @param {boolean} camera @returns {Vec3} */
+function advance({point, velocity}, camera) {
+  const limit = camera ? 1.1 : 6, scale = f(camera ? 10.2 : 10);
+  for (let i = 0; i < 3; i++) {
+    point[i] = f(point[i] + velocity[i]);
+    if (point[i] > limit && velocity[i] > 0) velocity[i] = -speed(camera);
+    if (point[i] < -limit && velocity[i] < 0) velocity[i] = speed(camera);
+  }
+  const [x, y, z] = point;
+  return [
+    f(scale * octaves(x, y, z)),
+    f(scale * octaves(f(x + f(23.432)), f(y + f(32.43)), f(z + f(987.43)))),
+    f(scale * octaves(f(x + f(0.64)), f(y + f(943.93)), f(z - f(38.843))))
+  ];
+}
+
+/** @param {Vec3} a @param {Vec3} b @returns {Vec3} */
+function cross([x, y, z], [u, v, w]) {
+  return [f(f(y*w) - f(z*v)), f(f(z*u) - f(x*w)), f(f(x*v) - f(y*u))];
+}
+
+/** @param {Vec3} a @param {Vec3} b @returns {number} */
+function dot(a, b) {
+  return f(f(f(a[0]*b[0]) + f(a[1]*b[1])) + f(a[2]*b[2]));
+}
+
+/** @param {Vec3} a @returns {Vec3} */
+function unit(a) {
+  const length = f(Math.sqrt(dot(a, a))) || 1;
+  return [f(a[0]/length), f(a[1]/length), f(a[2]/length)];
+}
+
+/** @returns {Ribbon} */
+function makeRibbon() {
+  const z = random() - random(), y = random() - random(), x = random() - random();
+  const vz = speed(false), vy = speed(false), vx = speed(false);
+  return { point: [-5*x, 5*y, 5*z], velocity: [vx, vy, vz], strip: new Float32Array(count * stride) };
+}
+
+/** @param {Ribbon} ribbon @returns {void} */
+function colorize({strip}) {
+  const b = random(), g = random(), r = random();
+  const floor = Math.min(r, g, b) / 2, peak = Math.max(r, g, b) - floor;
+  const rgb = [r, g, b].map(c => Math.trunc(f(f((c - floor) / peak) / 10) * 256));
+  for (let j = 0; j < count; j++) {
+    const i = j >> 1, edge = j & 1, offset = j * stride;
+    const t = f(f(i / 50) * 2 - 1);
+    const alpha = (255 - Math.trunc(i * 255 / 50)) | (edge ? 253 : 255);
+    for (let k = 0; k < 3; k++) strip[offset + 3 + k] = rgb[k] * (edge ? 3 : 1) / 255;
+    strip[offset + 6] = alpha / 255;
+    strip[offset + 7] = f(f(f(t*t)*t) + 1) / 2;
+    strip[offset + 8] = edge;
+  }
+}
+
+/** @param {Ribbon} ribbon @param {Vec3} direction @returns {void} */
+function moveRibbon(ribbon, direction) {
+  const p = advance(ribbon, false), s = ribbon.strip;
+  /** @type {Vec3} */
+  const delta = [0, 0, 0];
+  for (let k = 0; k < 3; k++) delta[k] = f(p[k] - f(s[k] + s[stride + k]) / 2);
+  const side = unit(cross(delta, direction));
+  for (let i = (count - 1) * stride; i >= 2 * stride; i -= stride) {
+    for (let k = 0; k < 3; k++) s[i + k] = s[i + k - 2 * stride];
+  }
+  for (let k = 0; k < 3; k++) {
+    const width = f(side[k] * f(CONFIG.RibbonWidth));
+    s[k] = p[k] - width;
+    s[stride + k] = p[k] + width;
+  }
+}
+
+/** @returns {(render: boolean) => void} */
+function simulation() {
+  state = seed;
+  // The native noise initializer consumes 256 random values before constructing the strips.
+  for (let i = 0; i < 256; i++) random();
+  const ribbons = Array.from({length: CONFIG.NumRibbons}, makeRibbon);
+  state = seed;
+  ribbons.forEach(colorize);
+  const d = f(0.000075);
+  /** @type {Walker} */
+  const camera = {point: [0, 0, f(-0.9)], velocity: [d, d, d]};
+  return render => {
+    const eye = advance(camera, true);
+    /** @type {Vec3} */
+    const direction = [0, 0, 0];
+    for (let k = 0; k < 3; k++) direction[k] = f(f(eye[(k + 1) % 3] * f(0.2)) - eye[k]);
+    for (const ribbon of ribbons) moveRibbon(ribbon, direction);
+    if (render) draw(eye, direction, ribbons);
+  };
+}
+
+const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('ribbons-canvas'));
+const context = canvas.getContext('webgl2', {alpha: false, depth: false, antialias: false});
+if (!context) throw new Error('Ribbons requires WebGL 2');
+const gl = context;
+gl.disable(gl.DITHER);
+
+/** @param {string} vertex @param {string} fragment @returns {WebGLProgram} */
+function program(vertex, fragment) {
+  const result = gl.createProgram();
+  if (!result) throw new Error('Could not create program');
+  for (const type of [gl.VERTEX_SHADER, gl.FRAGMENT_SHADER]) {
+    const shader = gl.createShader(type);
+    if (!shader) throw new Error('Could not create shader');
+    gl.shaderSource(shader, '#version 300 es\nprecision highp float;\n' +
+      (type === gl.VERTEX_SHADER ? vertex : fragment));
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader) || 'Shader compilation failed');
+    gl.attachShader(result, shader);
+    gl.deleteShader(shader);
+  }
+  gl.linkProgram(result);
+  if (!gl.getProgramParameter(result, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(result) || 'Link failed');
+  return result;
+}
+
+const strips = program(`
+  layout(location=0) in vec3 position;
+  layout(location=1) in vec4 diffuse;
+  layout(location=2) in vec2 uv;
+  uniform mat4 view;
+  uniform mat4 projection;
+  out vec4 tint;
+  out vec2 coord;
+  void main() {
+    gl_Position = projection * (view * vec4(position, 1.0));
+    tint = diffuse;
+    coord = uv;
+  }`, `
+  in vec4 tint;
+  in vec2 coord;
+  uniform highp sampler2D glow;
+  out vec4 color;
+  void main() {
+    color = floor(texture(glow, coord) * tint * 255.0 + 0.5) / 255.0;
+  }`);
+const view = gl.getUniformLocation(strips, 'view');
+const projection = gl.getUniformLocation(strips, 'projection');
+const trail = program(`
+  void main() {
+    vec2 p = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0);
+    gl_Position = vec4(p, 0.0, 1.0);
+  }`, `
+  uniform highp sampler2D previous;
+  out vec4 color;
+  void main() {
+    vec3 rgb = texelFetch(previous, ivec2(gl_FragCoord.xy), 0).rgb;
+    color = vec4(max(rgb - 1.0/255.0, 0.0), 252.0/255.0);
+  }`);
+
+const image = new Image();
+image.src = glow;
+await image.decode();
+const texture = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, texture);
+gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+// Preserve the native mip levels packed below the base image.
+const width = image.width, height = image.height * 2 / 3;
+for (let level = 0; (width >> level) > 0; level++) {
+  const w = width >> level, h = Math.max(1, height >> level);
+  const mip = await createImageBitmap(image, level ? width - 2*w : 0, level ? height : 0, w, h);
+  gl.texImage2D(gl.TEXTURE_2D, level, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mip);
+  mip.close();
+}
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+const geometry = gl.createVertexArray();
+gl.bindVertexArray(geometry);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, CONFIG.NumRibbons * count * stride * 4, gl.DYNAMIC_DRAW);
+for (const [index, size, offset] of [[0, 3, 0], [1, 4, 3], [2, 2, 7]]) {
+  gl.enableVertexAttribArray(index);
+  gl.vertexAttribPointer(index, size, gl.FLOAT, false, stride * 4, offset * 4);
+}
+gl.enable(gl.BLEND);
+
+/** @returns {{frame: WebGLFramebuffer, pixels: WebGLTexture}} */
+function target() {
+  const frame = gl.createFramebuffer(), pixels = gl.createTexture();
+  if (!frame || !pixels) throw new Error('Could not create trail buffer');
+  gl.bindTexture(gl.TEXTURE_2D, pixels);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, pixels, 0);
+  return {frame, pixels};
+}
+let front = target(), back = target();
+
+/** @param {Vec3} eye @param {Vec3} direction @param {Ribbon[]} ribbons @returns {void} */
+function draw(eye, direction, ribbons) {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, back.frame);
+  gl.bindVertexArray(null);
+  gl.useProgram(trail);
+  gl.bindTexture(gl.TEXTURE_2D, front.pixels);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ZERO);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+  const z = unit([-direction[0], -direction[1], -direction[2]]);
+  const x = unit(cross([0, 1, 0], z)), y = cross(z, x);
+  gl.useProgram(strips);
+  gl.uniformMatrix4fv(view, false, [
+    x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0,
+    -dot(x, eye), -dot(y, eye), -dot(z, eye), 1
+  ]);
+  gl.bindVertexArray(geometry);
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+  for (let i = 0; i < ribbons.length; i++) gl.bufferSubData(gl.ARRAY_BUFFER, i * count * stride * 4, ribbons[i].strip);
+  for (let i = 0; i < ribbons.length; i++) gl.drawArrays(gl.TRIANGLE_STRIP, i * count, count);
+  [front, back] = [back, front];
+}
+
+/** @returns {void} */
+function present() {
+  const w = canvas.width, h = canvas.height;
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER, front.frame);
+  gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
+  gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+}
+
+const hz = 60;
+let tick = simulation();
+/** @returns {void} */
+function resize() {
+  const w = canvas.width = Math.max(1, Math.round(innerWidth * devicePixelRatio));
+  const h = canvas.height = Math.max(1, Math.round(innerHeight * devicePixelRatio));
+  gl.viewport(0, 0, w, h);
+  for (const {pixels} of [front, back]) {
+    gl.bindTexture(gl.TEXTURE_2D, pixels);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  }
+  const near = 0.1, far = 300, focal = 1 / Math.tan(CONFIG.CameraFOV / 2);
+  gl.useProgram(strips);
+  gl.uniformMatrix4fv(projection, false, [
+    focal * h / w, 0, 0, 0, 0, focal, 0, 0,
+    -1/w, 1/h, (far + near)/(near - far), -1, 0, 0, 2*far*near/(near - far), 0
+  ]);
+  if (frozen) {
+    tick = simulation();
+    const frames = 1 + Math.floor(seconds * hz + 1e-9);
+    // Replay recent feedback after advancing older geometry without rendering.
+    for (let i = 0; i < frames; i++) tick(i >= frames - 240);
+    present();
+  }
+}
+
+/** @type {number | undefined} */
+let origin;
+let rendered = 0;
+/** @param {number} now @returns {void} */
+function animate(now) {
+  origin ??= now;
+  const target = 1 + Math.floor((now - origin) * hz / 1000 + 1e-9);
+  if (rendered < target) {
+    while (rendered < target) {
+      tick(rendered >= target - 240);
+      rendered++;
+    }
+    present();
+  }
+  requestAnimationFrame(animate);
+}
+
+addEventListener('resize', resize);
+resize();
+if (!frozen) requestAnimationFrame(animate);
+</script>
+</body>
+</html>

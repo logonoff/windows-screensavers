@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mystify Screen Saver</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; overflow: hidden; background: #000; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="mystify-canvas"></canvas>
+<script type="module">
+'use strict';
+
+/** @typedef {number[]} Vec3 */
+/** @typedef {{position: Vec3, speed: Vec3, limit: number, min: number, max: number}} Walker */
+
+// Mystify.scr 10.0.26100.9278, default single line (RVAs 0x3c4c and 0x3db3).
+const LINE_WIDTH = 0.02, FOV = 1.41, SEGMENTS = 50;
+const f = Math.fround;
+const query = new URLSearchParams(location.search);
+const seconds = Number(query.get('t'));
+const frozen = query.has('t') && Number.isFinite(seconds) && seconds >= 0 && seconds <= 86400;
+const seed = Number(query.get('seed') ?? (frozen ? 1797990359 : Math.floor(Date.now() / 1000)));
+let state = seed;
+
+/** @returns {number} */
+function random() {
+  state = (Math.imul(state, 214013) + 2531011) >>> 0;
+  return ((state >>> 16) & 32767) / 32768;
+}
+
+// Gradient permutation at RVA 0x1a650.
+const perm = new Uint8Array([
+  225, 155, 210, 108, 175, 199, 221, 144, 203, 116, 70, 213, 69, 158, 33, 252,
+  5, 82, 173, 133, 222, 139, 174, 27, 9, 71, 90, 246, 75, 130, 91, 191,
+  169, 138, 2, 151, 194, 235, 81, 7, 25, 113, 228, 159, 205, 253, 134, 142,
+  248, 65, 224, 217, 22, 121, 229, 63, 89, 103, 96, 104, 156, 17, 201, 129,
+  36, 8, 165, 110, 237, 117, 231, 56, 132, 211, 152, 20, 181, 111, 239, 218,
+  170, 163, 51, 172, 157, 47, 80, 212, 176, 250, 87, 49, 99, 242, 136, 189,
+  162, 115, 44, 43, 124, 94, 150, 16, 141, 247, 32, 10, 198, 223, 255, 72,
+  53, 131, 84, 57, 220, 197, 58, 50, 208, 11, 241, 28, 3, 192, 62, 202,
+  18, 215, 153, 24, 76, 41, 15, 179, 39, 46, 55, 6, 128, 167, 23, 188,
+  106, 34, 187, 140, 164, 73, 112, 182, 244, 195, 227, 13, 35, 77, 196, 185,
+  26, 200, 226, 119, 31, 123, 168, 125, 249, 68, 183, 230, 177, 135, 160, 180,
+  12, 1, 243, 148, 102, 166, 38, 238, 251, 37, 240, 126, 64, 74, 161, 40,
+  184, 149, 171, 178, 101, 66, 29, 59, 146, 61, 254, 107, 42, 86, 154, 4,
+  236, 232, 120, 21, 233, 209, 45, 98, 193, 114, 78, 19, 206, 14, 118, 127,
+  48, 79, 147, 85, 30, 207, 219, 54, 88, 234, 190, 122, 95, 67, 143, 109,
+  137, 214, 145, 93, 92, 100, 245, 0, 216, 186, 60, 83, 105, 97, 204, 52
+]);
+
+/** @param {number} h @param {number} x @param {number} y @param {number} z @returns {number} */
+function gradient(h, x, y, z) {
+  switch (h & 15) {
+    case 0: case 12: return f(x + y);
+    case 1: case 13: return f(y - x);
+    case 2: return f(x - y);
+    case 3: return f(-x - y);
+    case 4: return f(x + z);
+    case 5: return f(z - x);
+    case 6: return f(x - z);
+    case 7: return f(-x - z);
+    case 8: return f(y + z);
+    case 9: case 14: return f(z - y);
+    case 10: return f(y - z);
+    default: return f(-y - z);
+  }
+}
+
+/** @param {number} t @returns {number} */
+function fade(t) {
+  const square = f(t * t);
+  return f(f(square * t) * f(f(f(6 * square) - f(15 * t)) + 10));
+}
+
+/** @param {number} a @param {number} b @param {number} t @returns {number} */
+function mix(a, b, t) {
+  return f(f(a * f(1 - t)) + f(b * t));
+}
+
+/** @param {number} x @param {number} y @param {number} z @returns {number} */
+function noise(x, y, z) {
+  const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
+  x = f(x - ix); y = f(y - iy); z = f(z - iz);
+  const u = fade(x), v = fade(y);
+  /** @param {number} dz @returns {number} */
+  function plane(dz) {
+    const row = perm[(iz + dz) & 255] + iy;
+    const a = perm[row & 255] + ix, b = perm[(row + 1) & 255] + ix;
+    const dx = f(x - 1), dy = f(y - 1), depth = f(z - dz);
+    return mix(
+      mix(gradient(perm[a & 255], x, y, depth), gradient(perm[(a + 1) & 255], dx, y, depth), u),
+      mix(gradient(perm[b & 255], x, dy, depth), gradient(perm[(b + 1) & 255], dx, dy, depth), u), v);
+  }
+  return mix(plane(0), plane(1), fade(z));
+}
+
+/** @param {number} x @param {number} y @param {number} z @returns {number} */
+function octaves(x, y, z) {
+  return f(f(noise(x, y, z) + noise(x * 2, y * 2, z * 2) / 2) + noise(x * 4, y * 4, z * 4) / 4);
+}
+
+/** @param {Vec3} p @param {number} scale @returns {Vec3} */
+function sample([x, y, z], scale) {
+  return [
+    f(scale * octaves(x, y, z)),
+    f(scale * octaves(f(x + f(23.432)), f(y + f(32.43)), f(z + f(987.43)))),
+    f(scale * octaves(f(x + f(0.64)), f(y + f(943.93)), f(z - f(38.843))))
+  ];
+}
+
+/** @param {number} low @param {number} high @returns {number} */
+function rate(low, high) {
+  return f(f(low) + f(random() * f(f(high) - f(low))));
+}
+
+/** @param {number} scale @param {number} limit @param {number} min @param {number} max @returns {Walker} */
+function walker(scale, limit, min, max) {
+  const z = random() - random(), y = random() - random(), x = random() - random();
+  const speed = [rate(min, max), rate(min, max), rate(min, max)].reverse();
+  return {position: [-x * scale, y * scale, z * scale], speed, limit, min, max};
+}
+
+/** @param {Walker} w @param {boolean} [clamp] @returns {Vec3} */
+function advance({position, speed, limit, min, max}, clamp = false) {
+  for (let i = 0; i < 3; ++i) {
+    position[i] = f(position[i] + speed[i]);
+    const direction = Math.sign(speed[i]);
+    if (position[i] * direction > limit) {
+      speed[i] = -direction * rate(min, max);
+      if (clamp) position[i] = direction * limit;
+    }
+  }
+  return position;
+}
+
+/** @param {Vec3} a @param {Vec3} b @returns {Vec3} */
+function cross(a, b) {
+  return a.map((_, i) => {
+    const j = (i + 1) % 3, k = (i + 2) % 3;
+    return f(f(a[j] * b[k]) - f(a[k] * b[j]));
+  });
+}
+
+/** @param {Vec3} v @returns {Vec3} */
+function unit(v) {
+  const [x, y, z] = v;
+  const length = f(Math.sqrt(f(f(f(x*x) + f(y*y)) + f(z*z)))) || 1;
+  return v.map(n => f(n / length));
+}
+
+/** @returns {() => void} */
+function simulation() {
+  state = seed;
+  /** @type {Walker} */
+  const camera = {position: [0, 0, f(-0.9)], speed: Array(3).fill(f(0.00255)),
+                  limit: f(1.1), min: 0.0001, max: 0.005};
+  // The noise initializer consumes 256 random numbers before the line is constructed.
+  for (let i = 0; i < 256; ++i) random();
+  const path = walker(5, 6, 0.002, 0.005);
+  const color = walker(1, 1, 0.005, 0.02);
+  state = seed;
+  const tint = [random(), random(), random()].reverse();
+  const base = Math.min(...tint) / 2;
+  const initial = tint.map(c => Math.floor(256 * (c - base) / (Math.max(...tint) - base) / 3));
+  vertices.fill(0);
+  for (let i = 0; i <= SEGMENTS; ++i) {
+    const t = f(2 * f(i / SEGMENTS) - 1);
+    const u = f(f(f(t*t) * t) + 1) / 2;
+    for (let side = 0; side < 2; ++side) {
+      const alpha = (side ? 253 : 255) | (255 - Math.trunc(i * 255 / SEGMENTS));
+      vertices.set([...initial.map(c => c * (side ? 3 : 1) / 255), alpha / 255, u, side], i * 18 + side * 9 + 3);
+    }
+  }
+  /** @returns {void} */
+  return function step() {
+    const eye = sample(advance(camera), f(10.2));
+    const forward = eye.map((n, i) => f(f(eye[(i + 1) % 3] * f(0.2)) - n));
+    const back = unit(forward.map(n => -n));
+    const right = unit(cross([0, 1, 0], back));
+    const up = cross(back, right);
+    [right, up, back].forEach((axis, i) => {
+      view[i] = axis[0]; view[i + 4] = axis[1]; view[i + 8] = axis[2];
+      view[i + 12] = -axis.reduce((sum, n, j) => sum + n * eye[j], 0);
+    });
+
+    // Only position and diffuse color move down the strip; texture coordinates stay fixed.
+    for (let j = vertices.length - 9; j >= 18; j -= 9) vertices.copyWithin(j, j - 18, j - 11);
+    const head = sample(advance(path), 10);
+    const rgb = advance(color, true).map(c => Math.min(255, Math.floor(f(c * 0.5 + 0.5) * 256)) / 255);
+    const delta = head.map((n, i) => f(n - f(vertices[i] + vertices[i + 9]) * 0.5));
+    const offset = unit(cross(delta, forward)).map(n => f(n * f(LINE_WIDTH)));
+    for (let i = 0; i < 3; ++i) {
+      vertices[i] = head[i] - offset[i];
+      vertices[i + 9] = head[i] + offset[i];
+      vertices[i + 3] = vertices[i + 12] = rgb[i];
+    }
+  };
+}
+
+const vertices = new Float32Array((SEGMENTS + 1) * 2 * 9);
+const view = new Float32Array(16);
+view[15] = 1;
+
+// BMP resource 102: 128×128 grayscale TGA with seven precomputed mip levels packed below it.
+const glow = new Image();
+glow.src = 'data:image/png;base64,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';
+await glow.decode();
+
+const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('mystify-canvas'));
+const gl = /** @type {WebGL2RenderingContext} */ (canvas.getContext('webgl2', {alpha: false, antialias: false, depth: false}));
+if (!gl) throw new Error('WebGL 2 unavailable');
+
+/** @param {string} vertex @param {string} fragment @returns {WebGLProgram} */
+function program(vertex, fragment) {
+  const p = gl.createProgram();
+  /** @param {number} type @param {string} source @returns {void} */
+  function attach(type, source) {
+    const shader = gl.createShader(type);
+    if (!shader) throw new Error('Shader allocation failed');
+    gl.shaderSource(shader, '#version 300 es\nprecision highp float;\n' + source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader) || 'Shader compilation failed');
+    gl.attachShader(p, shader);
+    gl.deleteShader(shader);
+  }
+  attach(gl.VERTEX_SHADER, vertex);
+  attach(gl.FRAGMENT_SHADER, fragment);
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'Program link failed');
+  return p;
+}
+
+const ribbon = program(`
+  layout(location=0) in vec3 position;
+  layout(location=1) in vec4 color;
+  layout(location=2) in vec2 uv;
+  uniform mat4 view;
+  uniform vec2 viewport;
+  uniform float focal;
+  out vec4 diffuse;
+  out vec2 texCoord;
+  void main() {
+    vec3 p = (view * vec4(position, 1.0)).xyz;
+    vec2 xy = p.xy * focal * vec2(viewport.y / viewport.x, 1.0);
+    xy += vec2(1.0, -1.0) * (-p.z) / viewport;
+    gl_Position = vec4(xy, (-300.1 * p.z - 60.0) / 299.9, -p.z);
+    diffuse = color;
+    texCoord = uv;
+  }`, `
+  in vec4 diffuse;
+  in vec2 texCoord;
+  uniform sampler2D glow;
+  out vec4 result;
+  void main() {
+    // Match the mip transition measured on the native thin strip.
+    vec4 source = diffuse * texture(glow, texCoord, -0.01);
+    result = floor(source * 255.0 + 0.5) / 255.0;
+  }`);
+const decay = program(`
+  void main() {
+    vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+    gl_Position = vec4(2.0 * p - 1.0, 0.0, 1.0);
+  }`, `
+  uniform highp sampler2D previous;
+  out vec4 result;
+  void main() {
+    vec3 c = texelFetch(previous, ivec2(gl_FragCoord.xy), 0).rgb;
+    result = vec4(max(c - 1.0 / 255.0, 0.0) * (252.0 / 255.0), 1.0);
+  }`);
+
+const matrix = gl.getUniformLocation(ribbon, 'view');
+const viewport = gl.getUniformLocation(ribbon, 'viewport');
+gl.useProgram(ribbon);
+gl.uniform1f(gl.getUniformLocation(ribbon, 'focal'), 1 / Math.tan(f(FOV) / 2));
+gl.disable(gl.DITHER);
+gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+const texture = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, texture);
+gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+for (let level = 0; level < 8; ++level) {
+  const size = 128 >> level;
+  const mip = await createImageBitmap(glow, level ? 128 - 2 * size : 0, level ? 128 : 0, size, size);
+  gl.texImage2D(gl.TEXTURE_2D, level, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mip);
+  mip.close();
+}
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, vertices.byteLength, gl.DYNAMIC_DRAW);
+for (const [i, size, offset] of [[0, 3, 0], [1, 4, 3], [2, 2, 7]]) {
+  gl.enableVertexAttribArray(i);
+  gl.vertexAttribPointer(i, size, gl.FLOAT, false, 36, offset * 4);
+}
+let front = {buffer: gl.createFramebuffer(), image: gl.createTexture()};
+let rear = {buffer: gl.createFramebuffer(), image: gl.createTexture()};
+
+/** @returns {void} */
+function resize() {
+  canvas.width = Math.max(1, Math.round(innerWidth * devicePixelRatio));
+  canvas.height = Math.max(1, Math.round(innerHeight * devicePixelRatio));
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.useProgram(ribbon);
+  gl.uniform2f(viewport, canvas.width, canvas.height);
+  for (const target of [front, rear]) {
+    gl.bindTexture(gl.TEXTURE_2D, target.image);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, canvas.width, canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target.buffer);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, target.image, 0);
+  }
+}
+
+/** @returns {void} */
+function draw() {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, rear.buffer);
+  gl.disable(gl.BLEND);
+  gl.useProgram(decay);
+  gl.bindTexture(gl.TEXTURE_2D, front.image);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.enable(gl.BLEND);
+  gl.useProgram(ribbon);
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.uniformMatrix4fv(matrix, false, view);
+  gl.bufferSubData(gl.ARRAY_BUFFER, 0, vertices);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, vertices.length / 9);
+  [front, rear] = [rear, front];
+}
+
+/** @returns {void} */
+function present() {
+  const {width, height} = canvas;
+  gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
+  gl.blitFramebuffer(0, 0, width, height, 0, 0, width, height, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+}
+
+/** @returns {void} */
+function renderStill() {
+  resize();
+  const step = simulation();
+  const frame = Math.floor(seconds * 60 + 1e-9);
+  // Skip drawing old frames once their feedback has faded.
+  for (let i = 0; i <= frame; ++i) {
+    step();
+    if (i >= frame - 239) draw();
+  }
+  present();
+}
+
+if (frozen) {
+  addEventListener('resize', renderStill);
+  renderStill();
+} else {
+  const step = simulation();
+  addEventListener('resize', resize);
+  resize();
+  /** @type {number | undefined} */
+  let origin;
+  let rendered = 0;
+  /** @param {number} now @returns {void} */
+  function animate(now) {
+    origin ??= now;
+    const target = 1 + Math.floor((now - origin) * 0.06 + 1e-9);
+    if (rendered < target) {
+      while (rendered < target) {
+        step();
+        if (rendered >= target - 240) draw();
+        rendered++;
+      }
+      present();
+    }
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+}
+</script>
+</body>
+</html>

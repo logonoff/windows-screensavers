@@ -1,0 +1,412 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" y1="301.5" x2="802" y2="301.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#A182EC" stop-opacity="0.678431"/>
+      <stop offset="0.4" stop-color="#2212CB"/>
+      <stop offset="0.7" stop-color="#C800A3" stop-opacity="0.956863"/>
+    </linearGradient>
+    <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" y1="301.5" x2="802" y2="301.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#FF6868"/>
+      <stop offset="0.4" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#131028"/>
+    </linearGradient>
+    <linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="0" y1="301.5" x2="802" y2="301.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.933333"/>
+      <stop offset="0.25" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.4" stop-color="#D400FF"/>
+      <stop offset="0.7" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g4" gradientUnits="userSpaceOnUse" x1="401" y1="0" x2="401" y2="603">
+      <stop offset="0" stop-color="#221797"/>
+      <stop offset="0.67" stop-color="#7B72D9" stop-opacity="0.388235"/>
+      <stop offset="0.82" stop-color="#776DDE" stop-opacity="0.737255"/>
+      <stop offset="1" stop-color="#221797"/>
+    </linearGradient>
+    <linearGradient id="g5" gradientUnits="userSpaceOnUse" x1="0" y1="213" x2="61" y2="213">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#9EACFE" stop-opacity="0.270588"/>
+      <stop offset="0.71" stop-color="#9EACFE" stop-opacity="0.356863"/>
+      <stop offset="1" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g6" gradientUnits="userSpaceOnUse" x1="4.844838" y1="0" x2="4.844838" y2="160">
+      <stop offset="0" stop-color="#675BE6" stop-opacity="0"/>
+      <stop offset="0.4" stop-color="#675BE6" stop-opacity="0.619608"/>
+      <stop offset="0.75" stop-color="#AEA7F2" stop-opacity="0.619608"/>
+      <stop offset="1" stop-color="#AEA7F2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g7" gradientUnits="userSpaceOnUse" x1="-2.083521" y1="79.081548" x2="11.773197" y2="80.918452">
+      <stop offset="0" stop-color="#9991EE" stop-opacity="0.796078"/>
+      <stop offset="0.79" stop-color="#AEA7F2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g8" gradientUnits="userSpaceOnUse" x1="-0.051114" y1="143.816678" x2="16.478586" y2="144.053322">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0.54902"/>
+      <stop offset="0.45" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g9" gradientUnits="userSpaceOnUse" x1="0" y1="213" x2="61" y2="213">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.31" stop-color="#9EACFE" stop-opacity="0.227451"/>
+      <stop offset="0.84" stop-color="#9EACFE" stop-opacity="0.329412"/>
+      <stop offset="1" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g10" gradientUnits="userSpaceOnUse" x1="0" y1="215.06" x2="21.06" y2="215.06">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.24" stop-color="#9EACFE" stop-opacity="0.137255"/>
+      <stop offset="0.77" stop-color="#9EACFE" stop-opacity="0.152941"/>
+      <stop offset="1" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g11" gradientUnits="userSpaceOnUse" x1="-32.631141" y1="266.807953" x2="110.683941" y2="166.888247">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.07" stop-color="#9EACFE" stop-opacity="0.694118"/>
+      <stop offset="0.77" stop-color="#9EACFE" stop-opacity="0.286275"/>
+      <stop offset="1" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g12" gradientUnits="userSpaceOnUse" x1="0.002316" y1="172.289252" x2="17.229994" y2="172.710748">
+      <stop offset="0.01" stop-color="#9EACFE" stop-opacity="0.54902"/>
+      <stop offset="0.53" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g13" gradientUnits="userSpaceOnUse" x1="0" y1="215.5" x2="57.81" y2="215.5">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.27" stop-color="#9EACFE" stop-opacity="0.184314"/>
+      <stop offset="0.69" stop-color="#9EACFE" stop-opacity="0.168627"/>
+      <stop offset="1" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g14" gradientUnits="userSpaceOnUse" x1="9.697782" y1="45.24162" x2="42.260018" y2="42.02238">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#9EACFE" stop-opacity="0.152941"/>
+      <stop offset="0.77" stop-color="#9EACFE" stop-opacity="0.356863"/>
+      <stop offset="1" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g15" gradientUnits="userSpaceOnUse" x1="39.737792" y1="388.437942" x2="217.380608" y2="135.632058">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#9EACFE" stop-opacity="0.694118"/>
+      <stop offset="0.77" stop-color="#9EACFE" stop-opacity="0.286275"/>
+      <stop offset="1" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g16" gradientUnits="userSpaceOnUse" x1="44.5" y1="0" x2="44.5" y2="365">
+      <stop offset="0" stop-color="#675BE6" stop-opacity="0"/>
+      <stop offset="0.12" stop-color="#AEA7F2" stop-opacity="0.721569"/>
+      <stop offset="0.77" stop-color="#675BE6" stop-opacity="0.619608"/>
+      <stop offset="1" stop-color="#AEA7F2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g17" gradientUnits="userSpaceOnUse" x1="0" y1="218.465" x2="32.57" y2="218.465">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.53" stop-color="#9EACFE" stop-opacity="0.329412"/>
+      <stop offset="1" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g18" gradientUnits="userSpaceOnUse" x1="36.728169" y1="41.614616" x2="156.247831" y2="0.886584">
+      <stop offset="0" stop-color="#FF0000" stop-opacity="0"/>
+      <stop offset="0.77" stop-color="#FF0000"/>
+    </linearGradient>
+    <linearGradient id="g19" gradientUnits="userSpaceOnUse" x1="0" y1="216.05" x2="57.63" y2="216.05">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.29" stop-color="#9EACFE" stop-opacity="0.227451"/>
+      <stop offset="0.67" stop-color="#9EACFE" stop-opacity="0.239216"/>
+      <stop offset="1" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g20" gradientUnits="userSpaceOnUse" x1="0" y1="215.725" x2="25.55" y2="215.725">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.53" stop-color="#9EACFE" stop-opacity="0.152941"/>
+      <stop offset="1" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g21" gradientUnits="userSpaceOnUse" x1="0" y1="223.98" x2="57.81" y2="223.98">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.27" stop-color="#9EACFE" stop-opacity="0.05098"/>
+      <stop offset="0.69" stop-color="#9EACFE" stop-opacity="0.066667"/>
+      <stop offset="1" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g22" gradientUnits="userSpaceOnUse" x1="43.129668" y1="34.441618" x2="161.907332" y2="-12.716018">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.34" stop-color="#9EACFE" stop-opacity="0.356863"/>
+      <stop offset="0.92" stop-color="#9EACFE" stop-opacity="0.956863"/>
+      <stop offset="1" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g23" gradientUnits="userSpaceOnUse" x1="0" y1="216.05" x2="107.8" y2="216.05">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.29" stop-color="#9EACFE" stop-opacity="0.458824"/>
+      <stop offset="0.67" stop-color="#9EACFE" stop-opacity="0.329412"/>
+      <stop offset="1" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g24" gradientUnits="userSpaceOnUse" x1="-0.051114" y1="223.05149" x2="16.478586" y2="223.41851">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0.54902"/>
+      <stop offset="0.45" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g25" gradientUnits="userSpaceOnUse" x1="-0.000785" y1="191.261045" x2="21.009992" y2="191.728955">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.796078"/>
+      <stop offset="0.46" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g26" gradientUnits="userSpaceOnUse" x1="-0.051114" y1="223.05149" x2="16.478586" y2="223.41851">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0.329412"/>
+      <stop offset="0.45" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g27" gradientUnits="userSpaceOnUse" x1="0" y1="214.07" x2="26.05" y2="214.07">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.53" stop-color="#9EACFE" stop-opacity="0.254902"/>
+      <stop offset="1" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g28" gradientUnits="userSpaceOnUse" x1="5.222321" y1="59.844532" x2="53.382079" y2="51.052268">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#9EACFE" stop-opacity="0.082353"/>
+      <stop offset="0.84" stop-color="#9EACFE" stop-opacity="0.196078"/>
+      <stop offset="1" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g29" gradientUnits="userSpaceOnUse" x1="0" y1="215.5" x2="53.42" y2="215.5">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#9EACFE" stop-opacity="0.184314"/>
+      <stop offset="0.73" stop-color="#9EACFE" stop-opacity="0.168627"/>
+      <stop offset="1" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g30" gradientUnits="userSpaceOnUse" x1="-0.004578" y1="94" x2="24.39" y2="94">
+      <stop offset="0" stop-color="#675BE6" stop-opacity="0"/>
+      <stop offset="0.4" stop-color="#675BE6" stop-opacity="0.619608"/>
+      <stop offset="0.75" stop-color="#AEA7F2" stop-opacity="0.619608"/>
+      <stop offset="1" stop-color="#AEA7F2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g31" gradientUnits="userSpaceOnUse" x1="-5.36959" y1="92.504506" x2="15.606157" y2="95.495494">
+      <stop offset="0" stop-color="#9991EE" stop-opacity="0.796078"/>
+      <stop offset="0.79" stop-color="#AEA7F2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g32" gradientUnits="userSpaceOnUse" x1="0.001531" y1="187.280913" x2="10.529996" y2="187.739087">
+      <stop offset="0" stop-color="#9EACFE" stop-opacity="0.54902"/>
+      <stop offset="0.64" stop-color="#9EACFE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g33" gradientUnits="userSpaceOnUse" x1="28.4328" y1="90.2" x2="488.5272" y2="90.2">
+      <stop offset="0" stop-color="#12127E"/>
+      <stop offset="1" stop-color="#12127E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g34" gradientUnits="userSpaceOnUse" x1="28.4328" y1="90.2" x2="488.5272" y2="90.2">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#12127E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g35" gradientUnits="userSpaceOnUse" x1="408.225037" y1="19.445224" x2="393.774963" y2="184.058147">
+      <stop offset="0" stop-color="#12127E" stop-opacity="0.823529"/>
+      <stop offset="0.58" stop-color="#12127E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g36" gradientUnits="userSpaceOnUse" x1="408.225037" y1="19.445224" x2="393.774963" y2="184.058147">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.4"/>
+      <stop offset="0.58" stop-color="#12127E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g37" gradientUnits="userSpaceOnUse" x1="401" y1="0" x2="401" y2="212.55">
+      <stop offset="0" stop-color="#23159E"/>
+      <stop offset="0.4" stop-color="#372AB4" stop-opacity="0.588235"/>
+      <stop offset="1" stop-color="#5448D4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g38" gradientUnits="userSpaceOnUse" x1="168.41552" y1="399.824983" x2="204.05717" y2="416.587017">
+      <stop offset="0.14" stop-color="#B9C3FE" stop-opacity="0"/>
+      <stop offset="0.66" stop-color="#9EACFE" stop-opacity="0.239216"/>
+      <stop offset="1" stop-color="#B9C3FE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g39" gradientUnits="userSpaceOnUse" x1="168.41552" y1="399.824983" x2="204.05717" y2="416.587017">
+      <stop offset="0.08" stop-color="#B9C3FE" stop-opacity="0"/>
+      <stop offset="0.52" stop-color="#9EACFE" stop-opacity="0.239216"/>
+      <stop offset="0.93" stop-color="#B9C3FE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g40" gradientUnits="userSpaceOnUse" x1="168.41552" y1="399.824983" x2="204.05717" y2="416.587017">
+      <stop offset="0.08" stop-color="#B9C3FE" stop-opacity="0"/>
+      <stop offset="0.52" stop-color="#9EACFE" stop-opacity="0.345098"/>
+      <stop offset="0.93" stop-color="#B9C3FE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g41" gradientUnits="userSpaceOnUse" x1="40.124268" y1="129.081292" x2="64.955732" y2="139.925108">
+      <stop offset="0.24" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.56" stop-color="#B9C3FE" stop-opacity="0.196078"/>
+      <stop offset="0.8" stop-color="#E9ECFF" stop-opacity="0.270588"/>
+    </linearGradient>
+    <linearGradient id="g42" gradientUnits="userSpaceOnUse" x1="39.480112" y1="154.38888" x2="64.179888" y2="163.15432">
+      <stop offset="0.41" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.72" stop-color="#B9C3FE" stop-opacity="0.109804"/>
+    </linearGradient>
+    <linearGradient id="g43" gradientUnits="userSpaceOnUse" x1="-2.180425" y1="79.081548" x2="11.676293" y2="80.918452">
+      <stop offset="0" stop-color="#9991EE" stop-opacity="0.356863"/>
+      <stop offset="0.79" stop-color="#AEA7F2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g44" gradientUnits="userSpaceOnUse" x1="56.624731" y1="145.448508" x2="87.082469" y2="156.121492">
+      <stop offset="0.37" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.69" stop-color="#CFD6FE" stop-opacity="0.560784"/>
+    </linearGradient>
+    <linearGradient id="g45" gradientUnits="userSpaceOnUse" x1="39.885543" y1="162.985265" x2="54.754857" y2="166.208335">
+      <stop offset="0.24" stop-color="#9EACFE" stop-opacity="0"/>
+      <stop offset="0.56" stop-color="#B9C3FE" stop-opacity="0.109804"/>
+      <stop offset="0.8" stop-color="#E9ECFF" stop-opacity="0.298039"/>
+    </linearGradient>
+  </defs>
+  <style>
+    #DocumentRootMainScene g[class*="a-op-"] { filter: brightness(1.03); }
+    @keyframes kf-op-Background2Colors { 0%,100% { fill-opacity: 0; } 50% { fill-opacity: 1; } }
+    .a-op-Background2Colors { animation: kf-op-Background2Colors 10s linear infinite; }
+    @keyframes kf-op-Background3Colors { 0%,100% { fill-opacity: 0; } 50% { fill-opacity: 1; } }
+    .a-op-Background3Colors { animation: kf-op-Background3Colors 12s linear infinite; }
+    @keyframes kf-op-Group5 { 0%,100% { opacity: 1; } 50% { opacity: 0.1; } }
+    .a-op-Group5 { animation: kf-op-Group5 8s linear infinite; }
+    @keyframes kf-op-Group4 { 0%,100% { opacity: 1; } 50% { opacity: 0.1; } }
+    .a-op-Group4 { animation: kf-op-Group4 8s linear infinite; }
+    @keyframes kf-op-Path1 { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
+    .a-op-Path1 { animation: kf-op-Path1 4s linear infinite; }
+    @keyframes kf-tx-BL1 { 0% { transform: translateX(686px); } 100% { transform: translateX(700px); } }
+    .a-tx-BL1 { animation: kf-tx-BL1 4s linear infinite; }
+    @keyframes kf-op-Group3 { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+    .a-op-Group3 { animation: kf-op-Group3 6s linear infinite; }
+    @keyframes kf-op-Group1 { 0%,100% { opacity: 0.6; } 50% { opacity: 0.2; } }
+    .a-op-Group1 { animation: kf-op-Group1 4s linear infinite; }
+    @keyframes kf-op-Path6_Copy3 { 0%,100% { fill-opacity: 0; } 50% { fill-opacity: 1; } }
+    .a-op-Path6_Copy3 { animation: kf-op-Path6_Copy3 6s linear infinite; }
+    @keyframes kf-tx-BL2 { 0% { transform: translateX(605px); } 100% { transform: translateX(620px); } }
+    .a-tx-BL2 { animation: kf-tx-BL2 7s linear infinite; }
+    @keyframes kf-op-Group2 { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
+    .a-op-Group2 { animation: kf-op-Group2 6s linear infinite; }
+    @keyframes kf-tx-BL3 { 0% { transform: translateX(690px); } 100% { transform: translateX(705px); } }
+    .a-tx-BL3 { animation: kf-tx-BL3 6s linear infinite; }
+    @keyframes kf-op-Path6_Copy1 { 0%,100% { fill-opacity: 0; } 50% { fill-opacity: 1; } }
+    .a-op-Path6_Copy1 { animation: kf-op-Path6_Copy1 4s linear infinite; }
+    @keyframes kf-tx-BL4 { 0% { transform: translateX(630px); } 100% { transform: translateX(615px); } }
+    .a-tx-BL4 { animation: kf-tx-BL4 5s linear infinite; }
+    @keyframes kf-op-MovingRays { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
+    @keyframes kf-tx-BL5 { 0% { transform: translateX(0px); } 100% { transform: translateX(200px); } }
+    .a-op-MovingRays-tx-BL5 { animation: kf-op-MovingRays 20s linear infinite, kf-tx-BL5 20s linear infinite; }
+    @keyframes kf-op-Rectangle3ColorVariation { 0%,100% { fill-opacity: 0; } 50% { fill-opacity: 1; } }
+    .a-op-Rectangle3ColorVariation { animation: kf-op-Rectangle3ColorVariation 10s linear infinite; }
+    @keyframes kf-op-Rectangle1ColorVariation { 0%,100% { fill-opacity: 0; } 50% { fill-opacity: 1; } }
+    .a-op-Rectangle1ColorVariation { animation: kf-op-Rectangle1ColorVariation 8s linear infinite; }
+    @keyframes kf-op-BottomLights { 0%,100% { opacity: 0.7; } 50% { opacity: 0.1; } }
+    .a-op-BottomLights { animation: kf-op-BottomLights 12s linear infinite; }
+    @keyframes kf-op-Path8_Copy1 { 0%,100% { fill-opacity: 0; } 50% { fill-opacity: 0.5; } }
+    .a-op-Path8_Copy1 { animation: kf-op-Path8_Copy1 4s linear infinite; }
+    @keyframes kf-tx-BL6 { 0% { transform: translateX(70px); } 100% { transform: translateX(60px); } }
+    .a-tx-BL6 { animation: kf-tx-BL6 4s linear infinite; }
+    @keyframes kf-op-Path8_Copy10 { 0%,100% { fill-opacity: 0; } 50% { fill-opacity: 1; } }
+    .a-op-Path8_Copy10 { animation: kf-op-Path8_Copy10 4s linear infinite; }
+    @keyframes kf-tx-BL7 { 0% { transform: translateX(80px); } 100% { transform: translateX(100px); } }
+    .a-tx-BL7 { animation: kf-tx-BL7 4s linear infinite; }
+    @keyframes kf-op-Lights { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
+    @keyframes kf-tx-BL8 { 0% { transform: translateX(-10px); } 100% { transform: translateX(10px); } }
+    .a-op-Lights-tx-BL8 { animation: kf-op-Lights 6s linear infinite, kf-tx-BL8 6s linear infinite; }
+    @keyframes kf-op-TopLeft2 { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
+    .a-op-TopLeft2 { animation: kf-op-TopLeft2 4s linear infinite; }
+    @keyframes kf-op-Path8_Copy14 { 0%,100% { fill-opacity: 0; } 50% { fill-opacity: 1; } }
+    .a-op-Path8_Copy14 { animation: kf-op-Path8_Copy14 4s linear infinite; }
+    @keyframes kf-tx-BL9 { 0% { transform: translateX(45px); } 100% { transform: translateX(55px); } }
+    .a-tx-BL9 { animation: kf-tx-BL9 4s linear infinite; }
+    @keyframes kf-op-Path8_Copy15 { 0%,100% { fill-opacity: 0; } 50% { fill-opacity: 1; } }
+    .a-op-Path8_Copy15 { animation: kf-op-Path8_Copy15 4s linear infinite; }
+    @keyframes kf-tx-BL10 { 0% { transform: translateX(65px); } 100% { transform: translateX(50px); } }
+    .a-tx-BL10 { animation: kf-tx-BL10 4s linear infinite; }
+  </style>
+  <rect width="800" height="600" fill="#000000"/>
+  <g id="DocumentRootMainScene">
+    <g id="Background2">
+      <path id="Rectangle2_Copy1" transform="translate(-0.5 -1.13)" d="M 0 0 L 802 0 L 802 603 L 0 603 Z" fill="url(#g1)"/>
+      <path id="Background2Colors" class="a-op-Background2Colors" transform="translate(-0.5 -1.13)" d="M 0 0 L 802 0 L 802 603 L 0 603 Z" fill="url(#g2)"/>
+      <path id="Background3Colors" class="a-op-Background3Colors" transform="translate(-0.5 -1.13)" d="M 0 0 L 802 0 L 802 603 L 0 603 Z" fill="url(#g3)"/>
+      <path id="Rectangle2" transform="translate(-0.5 -1.13)" d="M 0 0 L 802 0 L 802 603 L 0 603 Z" fill="url(#g4)"/>
+    </g>
+    <g id="Rays">
+      <g id="Group5" class="a-op-Group5">
+        <path id="Rectangle7" transform="translate(370.5 2.86)" d="M 0 0 L 61 0 L 61 426 L 0 426 Z" fill="url(#g5)"/>
+        <path id="Path4" transform="translate(600.8 98.98)" d="M 9.69 0 C 0.64 53.14 -2.18 106.47 1.69 160" fill="url(#g7)" stroke="url(#g6)" stroke-width="1.33333337306976"/>
+        <path id="Path6_Copy4" transform="translate(600.45 -28.78) translate(5.26 143.93) rotate(-2.51) scale(0.99 1) translate(-5.26 -143.93)" d="M 10.53 0 C -0.60 85.75 -2.66 182.15 3.19 287.87" fill="url(#g8)"/>
+        <path id="Rectangle7_Copy1" transform="translate(230.5 -3.13)" d="M 0 0 L 61 0 L 61 426 L 0 426 Z" fill="url(#g9)"/>
+      </g>
+      <path id="Rectangle8_Copy1" transform="translate(534.23 -8.22) translate(10.53 215.06) rotate(-177.77) skewY(-0.000068) scale(1 0.99) translate(-10.53 -215.06)" d="M 0 0 L 21.06 0 L 21.06 430.12 L 0 430.12 Z" fill="url(#g10)"/>
+    </g>
+    <g id="Group4" class="a-op-Group4">
+      <path id="Rectangle16" transform="translate(59.19 213.21) translate(81.3 116.58) rotate(-5.29) translate(-81.3 -116.58)" d="M 0.61 -2.25E-08 L 162.61 8.37 L 161.99 233.17 L 0 224.79 Z" fill="url(#g11)"/>
+      <path id="Path6" transform="translate(643.26 10.98) translate(8.61 172.5) translate(-8.61 -172.5)" d="M 17.23 0 C -0.98 102.77 -4.36 218.30 5.23 345" fill="url(#g12)"/>
+      <path id="Rectangle11_Copy2" transform="translate(633.68 9.86) translate(28.9 215.5) rotate(0.96) scale(1 0.99) translate(-28.9 -215.5)" d="M 0 0 L 57.81 0 L 57.81 431 L 0 431 Z" fill="url(#g13)"/>
+      <path id="Rectangle8" transform="translate(552.23 149.4) translate(18.29 136.35) rotate(-177.77) skewY(-0.000068) scale(1 0.99) translate(-18.29 -136.35)" d="M 0.54 0.58 L 36.59 0 L 36.04 272.11 L -1.94E-08 272.70 Z" fill="url(#g14)"/>
+      <path id="Rectangle16_Copy1" transform="translate(-30 0) translate(-8.31 155.35) translate(146.09 145.57) rotate(-5.29) scale(0.99 1) translate(-146.09 -145.57)" d="M 1.10 -7.64E-16 L 292.18 10.45 L 291.07 291.15 L 0 280.69 Z" fill="url(#g15)"/>
+      <g class="a-tx-BL1">
+        <g transform="translate(0 17.98)">
+  <path id="Path1" class="a-op-Path1" d="M 89 0 C 31.87 89.58 1.44 209.78 0 365" fill="none" stroke="url(#g16)" stroke-width="1.33333337306976"/>
+        </g>
+      </g>
+    </g>
+    <g id="Group3" class="a-op-Group3">
+      <path id="Rectangle6_Copy2" transform="translate(430.49 -10.21) translate(16.28 218.46) rotate(1.76) skewX(-0.000082) scale(0.99 1) translate(-16.28 -218.46)" d="M 0 0 L 32.57 0 L 32.57 436.93 L 0 436.93 Z" fill="url(#g17)"/>
+      <path id="Rectangle14_Copy1" transform="translate(162.36 146.9) translate(60.3 151.79) rotate(181.62) translate(-60.3 -151.79)" d="M 1.42E-14 5.51 L 105.41 0 L 120.61 298.07 L 15.19 303.58 Z" fill="url(#g18)"/>
+      <path id="Rectangle8_Copy2" transform="translate(281.23 149.4) translate(18.29 136.35) rotate(-177.77) skewY(-0.000068) scale(1 0.99) translate(-18.29 -136.35)" d="M 0.54 0.58 L 36.59 0 L 36.04 272.11 L -1.94E-08 272.70 Z" fill="url(#g14)"/>
+      <path id="Rectangle17_Copy1" transform="translate(124.72 -12.49)" d="M 0 0 L 57.63 0 L 57.63 432.10 L 0 432.10 Z" fill="url(#g19)"/>
+    </g>
+    <g id="Group1" class="a-op-Group1">
+      <path id="Rectangle6" transform="translate(506.01 -8.4) translate(12.77 215.72) rotate(2.03) translate(-12.77 -215.72)" d="M 1.99 0 L 25.55 0 L 23.55 431.45 L 0 431.45 Z" fill="url(#g20)"/>
+      <path id="Rectangle11" transform="translate(633.82 -7.1) translate(28.9 223.98) rotate(0.96) translate(-28.9 -223.98)" d="M 0 0 L 57.81 0 L 57.81 447.96 L 0 447.96 Z" fill="url(#g21)"/>
+      <path id="Rectangle14" transform="translate(100.38 174.91) translate(60.3 135.78) rotate(-180.06) translate(-60.3 -135.78)" d="M -3.59E-07 4.93 L 105.41 0 L 120.61 266.64 L 15.19 271.57 Z" fill="url(#g22)"/>
+      <path id="Rectangle17" transform="translate(290.5 -8.49) translate(53.9 216.05) rotate(4.46) translate(-53.9 -216.05)" d="M 0 0 L 107.80 0 L 107.80 432.10 L 0 432.10 Z" fill="url(#g23)"/>
+      <path id="Path6_Copy2" transform="translate(623.92 -16.86) translate(5.26 223.23) rotate(-2.51) scale(0.99 1) translate(-5.26 -223.23)" d="M 10.53 0 C -0.60 132.99 -2.66 282.51 3.19 446.47" fill="url(#g24)"/>
+      <path id="Path6_Copy5" transform="translate(637.48 -24.01)" d="M 21.01 0 C 2.79 102.77 -5.58 256.30 4.01 382.99" fill="url(#g25)"/>
+      <g class="a-tx-BL2">
+        <g transform="translate(0 -16.86)">
+  <path id="Path6_Copy3" class="a-op-Path6_Copy3" transform="translate(5.26 223.23) rotate(2.51) scale(-0.99 1) translate(-5.26 -223.23)" d="M 10.53 0 C -0.60 132.99 -2.66 282.51 3.19 446.47" fill="url(#g26)"/>
+        </g>
+      </g>
+    </g>
+    <g id="Group2" class="a-op-Group2">
+      <path id="Rectangle6_Copy1" transform="translate(494.44 -8.25) translate(13.02 214.07) rotate(1.76) translate(-13.02 -214.07)" d="M 0 0 L 23.94 0 L 26.05 428.14 L 2.10 428.14 Z" fill="url(#g27)"/>
+      <path id="Rectangle10" transform="translate(455.35 32.82) translate(20.07 198.03) rotate(-179.07) translate(-20.07 -198.03)" d="M 0 0 L 40.14 0.06 L 40.14 396.06 L 0 396 Z" fill="url(#g28)"/>
+      <path id="Rectangle11_Copy1" transform="translate(685.53 2.86) translate(26.71 215.5) rotate(2.18) translate(-26.71 -215.5)" d="M 0 0 L 53.42 0 L 53.42 431 L 0 431 Z" fill="url(#g29)"/>
+      <g class="a-tx-BL3">
+        <g transform="translate(0 201.98)">
+  <path id="Path2" d="M 24.39 0 C 4.33 60.95 -3.45 123.60 1.39 188" fill="url(#g31)" stroke="url(#g30)" stroke-width="1.33333337306976"/>
+        </g>
+      </g>
+      <g class="a-tx-BL4">
+        <g transform="translate(0 10.98)">
+  <path id="Path6_Copy1" class="a-op-Path6_Copy1" transform="translate(5.26 187.51) rotate(-2.51) translate(-5.26 -187.51)" d="M 10.53 0 C -0.60 111.71 -2.66 237.30 3.19 375.02" fill="url(#g32)"/>
+        </g>
+      </g>
+    </g>
+    <g id="MovingRays" class="a-op-MovingRays-tx-BL5">
+      <g transform="translate(0 0)">
+        <path id="Rectangle7_Copy2" transform="translate(370.5 2.86)" d="M 0 0 L 61 0 L 61 426 L 0 426 Z" fill="url(#g5)"/>
+        <path id="Rectangle11_Copy3" transform="translate(633.82 -7.1) translate(28.9 223.98) rotate(0.96) translate(-28.9 -223.98)" d="M 0 0 L 57.81 0 L 57.81 447.96 L 0 447.96 Z" fill="url(#g21)"/>
+        <path id="Rectangle17_Copy2" transform="translate(290.49 -8.49) translate(53.9 216.05) rotate(4.46) scale(1 0.99) translate(-53.9 -216.05)" d="M 0 0 L 107.80 0 L 107.80 432.10 L 0 432.10 Z" fill="url(#g23)"/>
+        <path id="Rectangle6_Copy3" transform="translate(494.44 -8.25) translate(13.02 214.07) rotate(1.76) scale(0.99 1) translate(-13.02 -214.07)" d="M 0 0 L 23.94 0 L 26.05 428.14 L 2.10 428.14 Z" fill="url(#g27)"/>
+        <path id="Rectangle10_Copy1" transform="translate(455.35 32.82) translate(20.07 198.03) rotate(-179.07) translate(-20.07 -198.03)" d="M 0 0 L 40.14 0.06 L 40.14 396.06 L 0 396 Z" fill="url(#g28)"/>
+      </g>
+    </g>
+    <g id="LargeForegrounds">
+      <path id="Rectangle3" transform="translate(0.5 436.86)" d="M 0 0 L 516.96 0 L 516.96 164.00 L 0 164.00 Z" fill="url(#g33)"/>
+      <path id="Rectangle3ColorVariation" class="a-op-Rectangle3ColorVariation" transform="translate(0.5 436.86)" d="M 0 0 L 516.96 0 L 516.96 164.00 L 0 164.00 Z" fill="url(#g34)"/>
+      <path id="Rectangle1" transform="translate(-0.5 415.85)" d="M 0 8.01 C 105.34 3.746 211.3104 1.1828 317.91952 0.32616 C 477.8332 -0.9588 639.184 1.596 802 8.01 L 802 185.00 L 0 185.00 Z" fill="url(#g35)"/>
+      <path id="Rectangle1ColorVariation" class="a-op-Rectangle1ColorVariation" transform="translate(-0.5 415.85)" d="M 0 8.01 C 105.34 3.746 211.3104 1.1828 317.91952 0.32616 C 477.8332 -0.9588 639.184 1.596 802 8.01 L 802 185.00 L 0 185.00 Z" fill="url(#g36)"/>
+      <path id="Rectangle4" transform="translate(-0.5 -0.13)" d="M 0 0 L 802 0 L 802 212.55 L 0 212.55 Z" fill="url(#g37)"/>
+    </g>
+    <g id="ThinRays">
+      <g id="BottomLights" class="a-op-BottomLights">
+        <path id="Path8_Copy3" transform="translate(244.95 100.04) translate(182.58 385.1) rotate(121.98) scale(-0.99 0.99) translate(-182.58 -385.1)" d="M 361.96 -1.53E-07 C 400.82 61.96 75.41 695.61 -1.33E-07 770.20" fill="url(#g38)"/>
+        <path id="Path8_Copy4" transform="translate(225.34 95.3) translate(182.58 385.1) rotate(-60.57) scale(0.99 -0.99) translate(-182.58 -385.1)" d="M 361.96 7.77E-08 C 400.82 61.96 75.41 695.61 -1.24E-07 770.20" fill="url(#g39)"/>
+        <path id="Path8_Copy5" transform="translate(346.33 56.3) translate(182.58 385.1) rotate(-62.42) scale(0.99 -0.99) translate(-182.58 -385.1)" d="M 361.96 7.77E-08 C 400.82 61.96 75.41 695.61 -1.24E-07 770.20" fill="url(#g40)"/>
+      </g>
+      <g class="a-tx-BL6">
+        <g transform="translate(0 145.63)">
+  <path id="Path8_Copy1" class="a-op-Path8_Copy1" transform="translate(52.54 129.33) rotate(-8.3) skewX(-0.000014) scale(1 0.99) translate(-52.54 -129.33)" d="M 105.08 0 C 88.41 94.60 28.55 211.61 0 258.66" fill="url(#g41)"/>
+        </g>
+      </g>
+      <g class="a-tx-BL7">
+        <g transform="translate(0 49.8)">
+  <path id="Path8_Copy10" class="a-op-Path8_Copy10" transform="translate(51.83 152.66) rotate(169.05) scale(1 0.99) translate(-51.83 -152.66)" d="M 103.66 7.18E-09 C 83.93 110.48 33.79 250.38 0 305.33" fill="url(#g42)"/>
+        </g>
+      </g>
+      <g id="Lights" class="a-op-Lights-tx-BL8">
+        <g transform="translate(0 0)">
+          <path id="Path4_Copy1" transform="translate(600.8 98.98)" d="M 9.69 0 C 0.64 53.14 -2.18 106.47 1.69 160" fill="url(#g43)" stroke="url(#g6)" stroke-width="1.33333337306976"/>
+          <path id="Path8_Copy9" transform="translate(57.68 -25.33) translate(64.15 150.78) rotate(-154.73) scale(-1 0.99) translate(-64.15 -150.78)" d="M 128.31 1.05E-08 C 93.69 110.82 33.79 246.63 0 301.57" fill="url(#g44)"/>
+        </g>
+      </g>
+      <g id="TopLeft2" class="a-op-TopLeft2">
+        <g transform="translate(-9 -15) translate(125 199.61) rotate(-16.91) translate(-125 -199.61)">
+          <path id="Path8" transform="translate(96.54 28.53) translate(43.81 155.28) rotate(3.86) translate(-43.81 -155.28)" d="M 87.63 -3.94E-31 C 55.64 145.88 32.61 231.90 4.30E-09 310.56" fill="url(#g45)"/>
+        </g>
+      </g>
+      <g class="a-tx-BL9">
+        <g transform="translate(0 -68.18)">
+  <path id="Path8_Copy14" class="a-op-Path8_Copy14" transform="translate(51.83 152.66) rotate(173.42) scale(1 0.99) translate(-51.83 -152.66)" d="M 103.66 7.18E-09 C 83.93 110.48 33.79 250.38 0 305.33" fill="url(#g42)"/>
+        </g>
+      </g>
+      <g class="a-tx-BL10">
+        <g transform="translate(0 -163.15)">
+  <path id="Path8_Copy15" class="a-op-Path8_Copy15" transform="translate(51.83 152.66) rotate(352.09) scale(0.99 0.99) translate(-51.83 -152.66)" d="M 103.66 7.18E-09 C 83.93 110.48 33.79 250.38 0 305.33" fill="url(#g42)"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

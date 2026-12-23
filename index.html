@@ -1,0 +1,228 @@
+s
+<!doctype html>
+<html lang="en" class="no-js shale-v1-light">
+
+	<head>
+		<meta charset="utf-8">
+		<title>windows screensavers</title>
+		<meta name="description" content="windows screensavers recreated in HTML/JS">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+
+		<link rel="stylesheet" href="https://logonoff.co/shalecss/build/shale.css">
+		<link rel="stylesheet" href="main.css">
+	</head>
+
+	<body>
+		<div id="draggy-thing" hidden></div>
+		<div class="window glass" id="window-1">
+			<div class="titlebar">
+				<span class="titlebar-title">
+					<span class="title-text">Screen Saver Settings</span>
+				</span>
+				<span class="captions">
+					<div class="close"></div>
+				</span>
+			</div>
+
+			<div class="content">
+				<div class="tabbox">
+					<span class="tablist">
+						Screen Saver
+					</span>
+					<div class="pane shale-v1-container">
+						<div class="preview">
+							<div class="preview-frame-wrapper">
+								<iframe id="preview-frame" src="screensavers/Aurora.html"
+									title="screensaver preview"></iframe>
+							</div>
+						</div>
+						<fieldset class="fieldset">
+							<legend>Screen saver</legend>
+							<div class="shale-v1-flex-form screensaver-select-container">
+								<select id="screensaver-select" class="shale-v1-select" aria-label="Screen saver"
+									onchange="changeWindowPreview()">
+									<option value="screensavers/Aurora.html">Aurora</option>
+									<option value="screensavers/Blank.html">Blank</option>
+									<option value="screensavers/Bubbles.html?transparent">Bubbles</option>
+									<option value="screensavers/Ribbons.html">Ribbons</option>
+									<option value="screensavers/Mystify.html">Mystify</option>
+									<option value="screensavers/WindowsEnergy.html">Windows Energy</option>
+									<optgroup label="Not screensavers">
+										<option value="misc/DesktopAurora.svg">Aurora (Longhorn)</option>
+										<option value="misc/WinSAT-5219.html">WinSAT (5219)</option>
+										<option value="misc/WinSAT-5270.html">WinSAT (5270)</option>
+										<option value="misc/WinSAT-5384.html">WinSAT (5384)</option>
+										<option value="misc/WinSAT-6000.html">WinSAT (6000)</option>
+									</optgroup>
+
+								</select>
+								<button class="shale-v1-button" disabled>Settings...</button>
+								<button class="shale-v1-button" id="preview-button" onclick="preview()">Preview</button>
+							</div>
+
+							<div class="shale-v1-flex-form wait-container">
+								<div class="wait">
+									<label for="wait-time-input">Wait</label>
+									<span class="shale-v1-input">
+										<input type="number" id="wait-time-input" disabled min="1" max="60" value="5">
+									</span>
+									minutes
+								</div>
+								<span class="shale-v1-input">
+									<input type="checkbox" id="on-resume-checkbox" disabled>
+									<label for="on-resume-checkbox">On resume, display logon screen</label>
+								</span>
+							</div>
+						</fieldset>
+						<fieldset class="fieldset">
+							<legend>Power management</legend>
+							<p class="shale-v1-p power-desc" style="margin-top: 0">
+								Conserve energy or maximize performance by adjusting display brightness and other power
+								settings.
+							</p>
+							<a href="#" disabled class="shale-v1-link shale-v1--disabled">Change power settings</a>
+						</fieldset>
+					</div>
+				</div>
+
+				<div class="actions">
+					<button class="shale-v1-button" disabled>OK</button>
+					<button class="shale-v1-button" disabled>Cancel</button>
+					<button class="shale-v1-button" disabled>Apply</button>
+				</div>
+			</div>
+		</div>
+
+		<iframe id="screensaver-preview" src="" title="screensaver preview" hidden></iframe>
+		<div id="screensaver-overlay" hidden></div>
+		<script>
+			/**
+			 * @param {number} px
+			 * @return {number}
+			 */
+			const pxToVh = (px) => {
+				return (px / window.innerHeight) * 100;
+			}
+
+			/**
+			 * @param {number} px
+			 * @return {number}
+			 */
+			const pxToVw = (px) => {
+				return (px / window.innerWidth) * 100;
+			}
+
+			/**
+			 * @param {HTMLElement} element
+			 */
+			const dragElement = (element) => {
+				var offsetX = 0, offsetY = 0;
+
+				/** @param {PointerEvent} e */
+				const elementDrag = (e) => {
+					if (!(e.target instanceof HTMLElement)) {
+						console.error("elementDrag: Event target is not an HTMLElement");
+						return;
+					}
+
+					// calculate new position directly from mouse position and initial offset:
+					const newLeft = e.clientX - offsetX, newTop = e.clientY - offsetY;
+
+					// set the element's new position:
+					// top and left edges don't have clamping cause it's too annoying to calculate the min value
+					element.style.setProperty('--top', `min(${pxToVh(newTop)}vh, 100vh)`);
+					element.style.setProperty('--left', `min(${pxToVw(newLeft)}vw, 100vw)`);
+				}
+
+				/** @param {PointerEvent} e */
+				const closeDragElement = (e) => {
+					if (!(e.target instanceof HTMLElement)) {
+						console.error("closeDragElement: Event target is not an HTMLElement");
+						return;
+					}
+
+					// stop moving when pointer is released
+					e.target.onpointermove = null;
+					e.target.onpointerup = e.target.onpointercancel = null;
+				}
+
+				/** @param {PointerEvent} e */
+				const dragPointerDown = (e) => {
+					if (!(e.target instanceof HTMLElement)) {
+						console.error("dragPointerDown: Event target is not an HTMLElement");
+						return;
+					}
+					// capture pointer to receive events even when moving fast
+					e.target.setPointerCapture(e.pointerId);
+					// store the offset from pointer to element corner at startup:
+					offsetX = e.clientX - element.offsetLeft;
+					offsetY = e.clientY - element.offsetTop;
+					// attach drag listeners
+					e.target.onpointermove = elementDrag;
+					e.target.onpointerup = e.target.onpointercancel = closeDragElement;
+				}
+
+				// the header is where you move the DIV from:
+				/** @type {HTMLElement} */
+				const titlebar = element.querySelector(".titlebar-title");
+				if (titlebar) {
+					titlebar.onpointerdown = (e) => { dragPointerDown(e); };
+				}
+			}
+
+			dragElement(document.getElementById("window-1"));
+		</script>
+		<script>
+			const windowPreview = document.getElementById("preview-frame");
+			const fullscreenPreview = document.getElementById("screensaver-preview");
+			const previewOverlay = document.getElementById("screensaver-overlay");
+
+			/** @returns {string} */
+			const getScreensaverUrl = () => document.getElementById("screensaver-select").value;
+
+			const changeWindowPreview = () => {
+				document.body.classList.toggle("loading", true);
+				windowPreview.src = getScreensaverUrl();
+				windowPreview.onload = () => {
+					document.body.classList.toggle("loading", false);
+				};
+			}
+
+			const preview = () => {
+				previewOverlay.hidden = false;
+				document.body.classList.toggle("loading", true);
+				fullscreenPreview.onload = () => {
+					document.body.classList.toggle("loading", false);
+					fullscreenPreview.hidden = false;
+					windowPreview.src = "";
+				};
+				fullscreenPreview.src = getScreensaverUrl();
+			}
+
+			const hide = () => {
+				if (fullscreenPreview.hidden) {
+					return;
+				}
+
+				previewOverlay.hidden = true;
+				fullscreenPreview.hidden = true;
+
+				fullscreenPreview.onload = null;
+				fullscreenPreview.src = "";
+
+				if (windowPreview.getAttribute("src") === "") {
+					changeWindowPreview();
+				}
+			};
+
+			document.onpointermove = hide;
+			document.onpointerdown = hide;
+			document.onkeydown = hide;
+
+			window.onload = () => {
+				changeWindowPreview();
+			};
+		</script>
+	</body>
+
+</html>

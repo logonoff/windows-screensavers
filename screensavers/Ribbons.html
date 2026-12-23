@@ -242,13 +242,15 @@ await image.decode();
 const texture = gl.createTexture();
 gl.bindTexture(gl.TEXTURE_2D, texture);
 gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
-// Preserve the native mip levels packed below the base image.
-const width = image.width, height = image.height * 2 / 3;
-for (let level = 0; (width >> level) > 0; level++) {
-  const w = width >> level, h = Math.max(1, height >> level);
-  const mip = await createImageBitmap(image, level ? width - 2*w : 0, level ? height : 0, w, h);
+// Firefox can upload the entire atlas for a cropped ImageBitmap.
+const mip = document.createElement('canvas');
+const crop = mip.getContext('2d');
+if (!crop) throw new Error('Texture canvas unavailable');
+for (let level = 0; level < 8; ++level) {
+  const size = 128 >> level;
+  mip.width = mip.height = size;
+  crop.drawImage(image, level ? 128 - 2 * size : 0, level ? 128 : 0, size, size, 0, 0, size, size);
   gl.texImage2D(gl.TEXTURE_2D, level, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mip);
-  mip.close();
 }
 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);

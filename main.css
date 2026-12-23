@@ -128,7 +128,7 @@ img {
 		background: var(--shale-v1-button-disabled);
 		height: calc(100% - 18px);
 		border-radius: 3px;
-		overflow: scroll;
+		overflow: hidden;
 	}
 
 	.pane, .tablist {

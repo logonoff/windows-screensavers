@@ -137,6 +137,16 @@ img {
 	}
 }
 
+.iframe .window {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+
+	.titlebar {
+		display: none;
+	}
+}
+
 /*
 ** Window #1
 */
@@ -250,6 +260,11 @@ img {
 	}
 }
 
+.iframe #window-1 {
+	--left: 0px;
+	--top: 0px;
+}
+
 .fieldset {
 	border-color: var(--shale-v1-secondary-border);
 	border-width: 1px;
@@ -259,6 +274,7 @@ img {
 #screensaver-preview,
 #screensaver-overlay {
 	border: none;
+	cursor: none;
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -272,7 +288,6 @@ img {
 }
 
 #screensaver-overlay {
-	cursor: none;
 	background: transparent;
 	z-index: 10;
 }

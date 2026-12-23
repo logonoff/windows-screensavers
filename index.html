@@ -96,6 +96,18 @@
 		<div id="screensaver-overlay" hidden></div>
 
 		<script>
+			/*
+			 * iframe detection
+			 */
+			if (window.top !== window.self) {
+				document.body.classList.add("iframe");
+			}
+			const shouldFullscreen = window.top !== window.self;
+
+			/*
+			 * dragging
+			 */
+
 			/**
 			 * @param {number} px
 			 * @return {number}
@@ -171,8 +183,10 @@
 			}
 
 			dragElement(document.getElementById("window-1"));
-		</script>
-		<script>
+
+			/*
+			 * preview
+			 */
 			const windowPreview = document.getElementById("preview-frame");
 			const fullscreenPreview = document.getElementById("screensaver-preview");
 			const previewOverlay = document.getElementById("screensaver-overlay");
@@ -195,6 +209,9 @@
 					document.body.classList.toggle("loading", false);
 					fullscreenPreview.hidden = false;
 					windowPreview.src = "";
+					if (shouldFullscreen) {
+						fullscreenPreview.requestFullscreen();
+					}
 				};
 				fullscreenPreview.src = getScreensaverUrl();
 			}
@@ -209,6 +226,10 @@
 
 				fullscreenPreview.onload = null;
 				fullscreenPreview.src = "";
+
+				if (document.fullscreenElement && shouldFullscreen) {
+					document.exitFullscreen();
+				}
 
 				if (windowPreview.getAttribute("src") === "") {
 					changeWindowPreview();
